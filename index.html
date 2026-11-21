@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PETUHON — Киберзащита. Кукареку, хакеры!</title>
+<title>PETUHON — Cybersecurity</title>
 <meta name="description" content="PETUHON замечает угрозы на рассвете и охраняет вашу цифровую инфраструктуру круглые сутки.">
 <!--
 Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron"
@@ -274,7 +274,6 @@ body{
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:9px;
   color:var(--white);
   text-decoration:none;
   font-family:var(--display);
@@ -284,18 +283,12 @@ body{
   line-height:1;
   padding:4px 2px;
 }
-.brand::after{
-  content:"";
-  width:15px;
-  height:2px;
-  background:var(--cyan);
-  display:block;
-}
 .nav{
   display:flex;
   align-items:center;
   gap:clamp(12px,3.3vw,34px);
-  margin-left:clamp(18px,13.6vw,150px);
+  margin-inline-start:auto;
+  justify-content:flex-end;
 }
 .nav a{
   position:relative;
@@ -358,14 +351,6 @@ body{
 .btn:focus-visible{background:var(--cyan-bright)}
 .btn:active{transform:translateY(1px)}
 
-.topbar .btn{
-  margin-left:auto;
-  align-self:center;
-  height:26px;
-  padding:0 13px;
-  min-width:93px;
-}
-
 /* ---------- stage ---------- */
 .stage{
   position:relative;
@@ -406,19 +391,10 @@ display:block;
   transform-origin:left center;
 }
 .title .l1{
-font-size:calc(var(--u) * 84);
+  font-size:calc(var(--u) * 68);
   letter-spacing:-.027em;
   color:#f5fcfa;
-  transform:scaleX(1.22);
-}
-.title .l2{
-font-size:calc(var(--u) * 58);
-  font-weight:400;
-  letter-spacing:-.018em;
-  color:#9aa5a3;
-  transform:scaleX(1.11);
-  margin-top:calc(var(--u) * 4);
-  margin-left:calc(var(--u) * 70);
+  transform:scaleX(1.1);
 }
 
 /* ---------- rooster ---------- */
@@ -543,6 +519,7 @@ font-size:calc(var(--u) * 58);
   border:1px solid rgba(168,225,218,.1);
 }
 .micro svg{display:block;width:100%;height:100%}
+.micro-scan{opacity:0}
 .micro::after{
   content:"";
   position:absolute;
@@ -707,26 +684,24 @@ transform:scaleY(1.16);
 .panel:hover .matrix .mint2,.panel:focus-visible .matrix .mint2{background:rgba(212,251,236,.92)}
 
 .end-cta{
-  margin-top:calc(var(--u) * 63);
+  margin-top:calc(var(--u) * 122);
   display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  text-align:right;
+  justify-content:flex-end;
 }
 .end-cta p{
+  display:grid;
+  place-items:center;
+  width:calc(var(--u) * 150);
+  min-height:calc(var(--u) * 28);
   margin:0;
   font-family:var(--display);
   font-size:calc(var(--u) * 15);
   font-weight:600;
   line-height:1.42;
   letter-spacing:.055em;
+  text-align:center;
   text-transform:uppercase;
   color:var(--white-dim);
-}
-.end-cta .btn{
-  margin-top:calc(var(--u) * 17);
-  width:calc(var(--u) * 150);
-  height:calc(var(--u) * 28);
 }
 
 /* ---------- focus ---------- */
@@ -734,7 +709,6 @@ a:focus-visible,button:focus-visible{
   outline:2px solid var(--cyan);
   outline-offset:3px;
 }
-.topbar .btn:focus-visible{outline-color:var(--white)}
 
 /* Desktop composition uses the reference's 918 × 720 shell. */
 @media (min-width:901px){
@@ -745,17 +719,13 @@ a:focus-visible,button:focus-visible{
     --header-unit:calc(100cqw / 916);
   }
   .topbar{
-    display:grid;
-    grid-template-columns:calc(var(--header-unit) * 211) 1fr auto;
     height:calc(var(--header-unit) * 53);
     padding-inline:calc(var(--header-unit) * 31);
     gap:0;
   }
   .brand{justify-self:start;font-size:calc(var(--header-unit) * 14);letter-spacing:.06em;padding:0}
-  .brand::after{width:calc(var(--header-unit) * 10)}
-  .nav{margin:0;gap:calc(var(--header-unit) * 49)}
+  .nav{gap:calc(var(--header-unit) * 49)}
   .nav a{font-size:calc(var(--header-unit) * 10.5);color:#ecf3f2;letter-spacing:0}
-  .topbar .btn{height:calc(var(--header-unit) * 28);width:calc(var(--header-unit) * 93);min-width:0;padding:0}
   .btn{font-size:calc(var(--u, var(--header-unit)) * 10.5);font-weight:500;letter-spacing:0}
   .stage{
     background:
@@ -817,10 +787,8 @@ a:focus-visible,button:focus-visible{
   .matrix span{background:#496461}
   .matrix .mint{background:#9cdddf}
   .matrix .mint2{background:#b9fbfa}
-  .end-cta{margin-top:calc(var(--u) * 69)}
+  .end-cta{margin-top:calc(var(--u) * 137)}
   .end-cta p{font-family:var(--ui);font-size:calc(var(--u) * 18);line-height:1.18;font-weight:400;letter-spacing:0}
-  .end-cta p span{color:#a0b2b0}
-  .end-cta .btn{margin-top:calc(var(--u) * 26)}
 }
 
 /* ---------- responsive ---------- */
@@ -835,23 +803,20 @@ a:focus-visible,button:focus-visible{
   .topbar{
     flex-wrap:wrap;
     height:auto;
-    padding:12px 18px 0;
+    padding:8px 18px;
     gap:6px 14px;
     align-items:center;
   }
   .topbar .brand{font-size:15px}
-  .topbar .btn{margin-left:auto;height:30px;min-width:0;padding:0 12px}
-  .nav{
-    order:3;
-    width:100%;
-    margin:2px 0 0;
-    gap:18px;
-    padding:6px 0 10px;
-    overflow-x:auto;
-    scrollbar-width:none;
+  .nav{flex-wrap:wrap;gap:0 clamp(9px,2.1vw,18px)}
+  .nav a{
+    display:grid;
+    align-items:center;
+    min-height:40px;
+    padding:0;
+    font-size:clamp(9px,1.6vw,12px);
+    letter-spacing:.02em;
   }
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{font-size:10px;flex:none}
   .stage{
     display:flex;
     flex-direction:column;
@@ -865,9 +830,7 @@ a:focus-visible,button:focus-visible{
   }
   .stage > *{grid-area:auto}
   .title-stack{padding:0;max-width:none;order:0}
-  .title span{transform:none}
-  .title .l1{font-size:clamp(23px,7vw,61px);white-space:normal;overflow-wrap:anywhere;transform:none}
-  .title .l2{font-size:clamp(20px,5.8vw,49px);margin-left:clamp(10px,5vw,58px);white-space:normal;transform:none}
+  .title .l1{font-size:clamp(20px,7.3cqi,58px);transform:none}
   .glow{display:none}
   .rooster{
     order:1;
@@ -897,9 +860,8 @@ a:focus-visible,button:focus-visible{
   .chart{flex:none;height:78px}
   .matrix{flex:none;grid-auto-rows:14px}
   .bfill{background-image:repeating-linear-gradient(180deg,#45cfca 0 5px,rgba(6,20,19,.9) 5px 7px)}
-  .end-cta{margin-top:34px}
-  .end-cta p{font-size:15px}
-  .end-cta .btn{width:160px;height:32px;margin-top:14px}
+  .end-cta{margin-top:66px}
+  .end-cta p{width:min(100%,160px);min-height:32px;font-size:15px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1036,206 +998,6 @@ a:focus-visible,button:focus-visible{
 .metric-coverage{--enter-delay:130ms}
 .metric-clients{--enter-delay:160ms}
 
-.capabilities{
-  padding:clamp(61px,7.75cqi,99px) var(--section-padding) clamp(18px,2.3cqi,29px);
-  background:#030b0b;
-}
-.capabilities-intro{text-align:center}
-.capabilities h2{
-  font-size:clamp(21px,3.89cqi,47px);
-  letter-spacing:-.041em;
-  line-height:1.16;
-}
-.capabilities-intro p{
-  max-width:62ch;
-  margin:clamp(16px,2.2cqi,27px) auto 0;
-  color:#a2afad;
-  font-size:clamp(11px,1.16cqi,15px);
-  line-height:1.55;
-}
-.capability-switch{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  margin:clamp(27px,4.22cqi,54px) auto clamp(35px,6.45cqi,79px);
-}
-.capability-switch button,
-.capability-card{
-  color:inherit;
-  font-family:var(--ui);
-  cursor:pointer;
-}
-.capability-switch button{
-  --corner:linear-gradient(currentColor,currentColor);
-  min-width:clamp(96px,12.6cqi,151px);
-  min-height:31px;
-  padding:7px clamp(9px,1.15cqi,15px);
-  border:0;
-  background:
-    var(--corner) 0 0 / 5px 1px,var(--corner) 0 0 / 1px 5px,
-    var(--corner) 100% 0 / 5px 1px,var(--corner) 100% 0 / 1px 5px,
-    var(--corner) 0 100% / 5px 1px,var(--corner) 0 100% / 1px 5px,
-    var(--corner) 100% 100% / 5px 1px,var(--corner) 100% 100% / 1px 5px;
-  background-repeat:no-repeat;
-  font-size:clamp(10px,1.12cqi,14px);
-  color:#9aa9a7;
-  transition:color .24s ease,background-color .24s ease,box-shadow .24s ease;
-}
-.capability-switch button:hover{color:var(--white);background-color:#102c2a}
-.capability-switch button[aria-pressed="true"]{
-  color:#001212;
-  background-image:none;
-  background-color:var(--cyan);
-  box-shadow:0 0 19px rgba(14,228,223,.13);
-}
-.capability-grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  border-top:1px solid var(--hair);
-  border-left:1px solid var(--hair);
-}
-.capability-card,.signal-preview{
-  min-width:0;
-  min-height:clamp(183px,22cqi,257px);
-  border:0;
-  border-right:1px solid var(--hair);
-  border-bottom:1px solid var(--hair);
-  background:#051010;
-}
-.capability-card{
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  padding:clamp(9px,1.05cqi,14px);
-  text-align:left;
-  outline-offset:-3px;
-}
-.capability-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  opacity:0;
-  background:linear-gradient(180deg,#467f7c 0%,#183a38 42%,transparent 90%);
-  transition:opacity .34s var(--ease);
-}
-.capability-card[aria-pressed="true"]::before{opacity:.85}
-.capability-card:hover::before,.capability-card:focus-visible::before{opacity:1}
-.capability-icon{
-  position:relative;
-  display:grid;
-  place-items:center;
-  width:clamp(29px,3.9cqi,45px);
-  aspect-ratio:1;
-  margin-bottom:clamp(28px,5.5cqi,68px);
-  background:rgba(158,238,229,.07);
-  color:#dcfffd;
-  transition:background-color .24s ease,color .24s ease;
-}
-.capability-icon::before,.capability-icon::after{content:"";display:block;grid-area:1 / 1}
-.capability-icon::before{
-  width:11px;
-  height:11px;
-  border:1px solid currentColor;
-  border-radius:4px 4px 6px 6px;
-}
-.capability-icon::after{
-  width:3px;
-  height:3px;
-  border:1px solid currentColor;
-  transform:rotate(45deg);
-}
-.icon-analysis::before{transform:rotate(45deg) scale(.8);border-radius:0}
-.icon-analysis::after{box-shadow:6px -1px 0 -1px currentColor,-6px 1px 0 -1px currentColor}
-.icon-telemetry::before{border-radius:50%}
-.icon-telemetry::after{border-radius:50%;background:currentColor}
-.icon-access::after{width:1px;height:4px;border:0;background:currentColor;transform:none}
-.capability-card:hover .capability-icon{background:rgba(142,253,245,.19);color:#ddfffd}
-.capability-name{
-  align-self:stretch;
-  border-bottom:1px solid var(--hair);
-  padding:0 0 .7em;
-  color:#f0fbf9;
-  font:600 clamp(8px,.85cqi,11px)/1.4 Orbitron,var(--display);
-  letter-spacing:-.023em;
-  text-transform:uppercase;
-}
-.capability-copy{
-  margin:8px 0 0;
-  color:#a3b4b2;
-  font-size:clamp(9px,.9cqi,12px);
-  line-height:1.45;
-}
-.capability-arrow{
-  align-self:flex-end;
-  margin-top:auto;
-  padding:7px 4px 4px;
-  font-size:19px;
-  line-height:1;
-  color:#ddefed;
-  transition:color .24s ease,transform .25s var(--ease);
-}
-.capability-card:hover .capability-arrow,.capability-card:focus-visible .capability-arrow{
-  transform:translate(2px,2px);
-  color:var(--cyan-bright);
-}
-.signal-preview{
-  position:relative;
-  display:grid;
-  grid-template:1fr / minmax(0,1fr);
-  isolation:isolate;
-  overflow:hidden;
-  --enter-delay:100ms;
-}
-.signal-art,.signal-status{grid-area:1 / 1}
-.signal-art{
-  display:grid;
-  place-items:center;
-  background:radial-gradient(ellipse at center,#102e2c 0%,#061515 54%,#051010 76%);
-}
-.signal-field,.signal-target{grid-area:1 / 1}
-.signal-field{
-  width:min(72%,135px);
-  aspect-ratio:1;
-  background:repeating-linear-gradient(0deg,rgba(110,235,229,.044) 0 1px,transparent 1px 8px);
-  border:1px solid rgba(57,221,209,.1);
-  box-shadow:inset 0 0 0 10px rgba(15,73,69,.25),inset 0 0 0 21px rgba(15,73,69,.16);
-  transition:border-color .27s ease,transform .44s var(--ease);
-}
-.signal-target{
-  z-index:1;
-  display:grid;
-  place-items:center;
-  width:31px;
-  aspect-ratio:1;
-  border:1px dashed rgba(91,255,246,.5);
-  color:var(--cyan);
-}
-.signal-target .crow-sign{width:14px}
-.signal-status{
-  position:relative;
-  align-self:center;
-  height:35%;
-  padding-inline:clamp(5px,1cqi,13px);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  align-items:flex-start;
-  pointer-events:none;
-}
-.signal-status span{
-  padding:4px 5px;
-  font:700 clamp(5px,.65cqi,8px)/1 var(--ui);
-  letter-spacing:.01em;
-  white-space:nowrap;
-}
-.signal-input{background:#ad392d;color:#fff3ef}
-.signal-output{align-self:flex-end;background:var(--cyan);color:#00201f}
-.signal-preview:hover .signal-field{transform:scale(1.1);border-color:var(--cyan)}
-
 .motion-ready .enter{
   transition:opacity .58s var(--ease),translate .58s var(--ease);
   transition-delay:var(--enter-delay,0ms);
@@ -1271,23 +1033,6 @@ a:focus-visible,button:focus-visible{
   }
   .metric{padding-top:5px}
   .metric-sign{margin-top:14px}
-  .capabilities{padding-top:48px}
-  .capabilities-intro p{max-width:46ch}
-  .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .signal-preview{grid-column:1 / -1;grid-row:3;min-height:143px}
-  .signal-status{width:min(100%,210px);justify-self:center}
-  .capability-card{min-height:165px;padding:12px}
-  .capability-name{font-size:9px}
-  .capability-copy{font-size:10px}
-  .capability-icon{margin-bottom:19px}
-}
-@media (max-width:480px){
-  .capability-switch{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    max-width:340px;
-  }
-  .capability-switch button{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){
   .motion-ready .enter:not(.is-seen){opacity:1;translate:none}
@@ -1377,27 +1122,33 @@ a:focus-visible,button:focus-visible{
 .layer-card:nth-child(2){--enter-delay:95ms}
 .layer-card:nth-child(3){--enter-delay:145ms}
 .layer-card:nth-child(4){--enter-delay:195ms}
-.layer-photo{
-  position:relative;
+.layer-visual{
+  display:grid;
+  place-items:center;
   width:100%;
   aspect-ratio:1.23;
   overflow:hidden;
-  background:#132221;
+  color:#77f1e4;
+  background:
+    radial-gradient(ellipse at center,#1d77733b,transparent 71%),
+    linear-gradient(#68c5be1c 1px,transparent 1px) center / 18px 18px,
+    linear-gradient(90deg,#68c5be1c 1px,transparent 1px) center / 18px 18px,
+    #071415;
 }
-.layer-photo img{
-  position:absolute;
-  top:0;
-  left:0;
-  width:200%;
-  height:200%;
-  max-width:none;
-  object-fit:fill;
-  transform-origin:var(--focus-x,25%) var(--focus-y,25%);
-  transition:transform .65s var(--ease),filter .6s var(--ease);
+.layer-visual svg{
+  width:68%;
+  height:74%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .35s var(--ease);
 }
-.layer-cloud img,.layer-response img{left:-100%;--focus-x:75%}
-.layer-identity img,.layer-response img{top:-100%;--focus-y:75%}
-.layer-card:is(:hover,:focus-visible) .layer-photo img{transform:scale(1.08);filter:brightness(1.13)}
+.layer-visual .guide{opacity:.42;stroke-dasharray:3 5}
+.layer-visual .surface{fill:#113332;fill-opacity:.88}
+.layer-visual .node{fill:#a1fff1;stroke:none}
+.layer-card:is(:hover,:focus-visible) .layer-visual svg{transform:scale(1.055)}
 .layer-info{
   display:flex;
   flex-direction:column;
@@ -1421,25 +1172,11 @@ a:focus-visible,button:focus-visible{
   line-height:1.42;
 }
 .layer-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
   margin-top:auto;
   padding-top:13px;
   color:#5d9692;
   font:500 clamp(12px,1.55cqi,19px)/1 Orbitron,var(--display);
 }
-.layer-arrow{
-  display:grid;
-  place-items:center;
-  width:28px;
-  height:28px;
-  color:#daeae8;
-  background:#112120;
-  font:16px/1 var(--ui);
-  transition:color .24s,background-color .24s,transform .24s;
-}
-.layer-card:is(:hover,:focus-visible) .layer-arrow{transform:translate(2px,2px);background:var(--cyan);color:#001212}
 .threats{padding-top:clamp(80px,13.8cqi,170px)}
 .threats .center-heading{padding-inline:var(--finish-pad);padding-bottom:clamp(38px,6.9cqi,84px)}
 .globe-panel{
@@ -1461,7 +1198,6 @@ a:focus-visible,button:focus-visible{
   pointer-events:none;
   background:linear-gradient(0deg,var(--finish-ink),transparent 12%);
 }
-.globe-portrait{
   position:absolute;
   z-index:2;
   right:var(--finish-pad);
@@ -1473,7 +1209,6 @@ a:focus-visible,button:focus-visible{
   border:1px solid #625342;
   transition:filter .35s,scale .42s var(--ease);
 }
-.globe-portrait:hover{scale:1.035;filter:brightness(1.14)}
 
 .operations{padding:clamp(66px,13.7cqi,166px) var(--finish-pad) 0}
 .ops-heading{align-items:center}
@@ -1592,7 +1327,8 @@ a:focus-visible,button:focus-visible{
   min-height:clamp(220px,31cqi,375px);
 }
 .ops-grid .ops-card p{max-width:26ch}
-.workflow-visual,.scale-visual{position:relative;flex:1;min-height:113px}
+.workflow-visual,.scale-visual{position:relative;flex:1}
+.workflow-visual{min-height:113px}
 .workflow-visual{
   display:grid;
   place-items:center;
@@ -1694,18 +1430,39 @@ a:focus-visible,button:focus-visible{
 .hub-core .crow-sign{position:relative;width:28%;color:#efffff}
 .ops-hub:hover .hub-core{box-shadow:0 0 37px #45d4c846}
 .ops-hub:hover .hub-node{background:#315454;color:#bafff9}
-.scale-visual{margin-bottom:16px}
-.scale-visual canvas{position:absolute;inset:0;width:100%;height:100%;transition:filter .35s}
-.ops-scale:hover canvas{filter:brightness(1.4)}
+.growth-legend{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 8px;
+  margin-bottom:8px;
+  color:#e4eeed;
+  font:500 .75rem/1.35 var(--ui);
+}
+.growth-legend span:first-child::before{
+  content:"";
+  display:inline-block;
+  width:12px;
+  height:2px;
+  margin:0 6px 3px 0;
+  background:var(--cyan);
+}
+.growth-legend span:last-child{color:#a7b9ba}
+.scale-visual{
+  min-height:146px;
+  margin-bottom:16px;
+  border:1px solid #2e4446;
+  background:#101a20;
+}
+.scale-visual canvas{position:absolute;inset:0;width:100%;height:100%}
 
 .command{
   padding:clamp(69px,14cqi,170px) var(--finish-pad) 0;
   overflow:hidden;
 }
-.command .center-heading p{margin-top:clamp(11px,1.35cqi,17px)}
 .command-window{
   position:relative;
-  margin-top:clamp(37px,6.85cqi,84px);
   min-height:clamp(450px,60.8cqi,732px);
   padding:clamp(12px,1.55cqi,19px) clamp(12px,1.55cqi,19px) clamp(56px,11cqi,135px);
   overflow:hidden;
@@ -1724,7 +1481,8 @@ a:focus-visible,button:focus-visible{
 }
 .command-toolbar{
   display:grid;
-  grid-template-columns:1fr minmax(140px,28%) 1.9fr;
+  grid-template-columns:auto minmax(0,1fr);
+  justify-items:start;
   gap:13px;
   align-items:center;
 }
@@ -1736,41 +1494,8 @@ a:focus-visible,button:focus-visible{
   font:700 clamp(12px,1.6cqi,20px)/1 var(--display);
 }
 .command-brand .crow-sign{width:clamp(14px,2.15cqi,26px)}
-.dash-status{margin:0;color:#f1fcff}
-.command-quick{
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  gap:5px;
-}
-.command-quick a,.command-quick img,.command-rail a{
-  display:grid;
-  place-items:center;
-  width:clamp(25px,3.45cqi,42px);
-  aspect-ratio:1;
-  height:auto;
-  border-radius:3px;
-  overflow:hidden;
-  color:#f4fbfe;
-  background:#effcff23;
-  text-decoration:none;
-  font-size:clamp(12px,1.58cqi,19px);
-  transition:background-color .25s,color .25s;
-}
-.command-quick img{object-fit:cover;object-position:36% 28%}
-.command-quick a:hover,.command-rail a:hover,.command-rail a:first-child{background:#f4f9fa;color:#264249}
-.command-layout{
-  display:grid;
-  grid-template-columns:max-content minmax(0,1fr);
-  gap:clamp(9px,1.6cqi,21px);
-  margin-top:clamp(14px,2.25cqi,27px);
-}
-.command-rail{
-  display:flex;
-  flex-direction:column;
-  gap:clamp(4px,.75cqi,8px);
-  padding-top:clamp(51px,7.6cqi,92px);
-}
+.dash-status{justify-self:end;margin:0;color:#f1fcff;text-align:right}
+.command-layout{margin-top:clamp(14px,2.25cqi,27px)}
 .command-summary{
   display:grid;
   grid-template-columns:minmax(125px,1fr) minmax(0,1.45fr);
@@ -1778,11 +1503,10 @@ a:focus-visible,button:focus-visible{
   gap:clamp(7px,1.3cqi,16px);
   margin-bottom:clamp(11px,1.65cqi,20px);
 }
-.command-summary h3{
+.command-summary h2{
   margin:0;
-  font-size:clamp(15px,2.2cqi,27px);
-  font-weight:500;
-  line-height:1.25;
+  font:500 clamp(15px,2.2cqi,27px)/1.25 var(--ui);
+  letter-spacing:normal;
 }
 .command-totals{display:flex;justify-content:space-between;gap:clamp(9px,1.75cqi,22px);margin:0}
 .command-totals dt{font-size:clamp(8px,.87cqi,11px);color:#ebf7f8}
@@ -1792,55 +1516,17 @@ a:focus-visible,button:focus-visible{
   grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);
   gap:clamp(10px,1.65cqi,20px);
 }
-.command-detail h4{
+.command-detail h3{
   margin:0 0 8px;
   font-size:clamp(10px,1.15cqi,15px);
   font-weight:500;
 }
 .dash-map{min-width:0}
 .dash-map-canvas{
-  position:relative;
+  display:block;
+  width:100%;
   height:clamp(160px,25.5cqi,310px);
 }
-.dash-map-canvas canvas{display:block;width:100%;height:100%}
-.dash-map-pins{position:absolute;inset:0;pointer-events:none}
-.dash-map-pins button{
-  position:absolute;
-  left:var(--pin-x);
-  top:var(--pin-y);
-  translate:-50% -50%;
-  display:grid;
-  place-items:center;
-  width:22px;
-  height:22px;
-  border:0;
-  border-radius:3px;
-  padding:0;
-  background:transparent;
-  color:#eaffff;
-  cursor:pointer;
-  pointer-events:auto;
-}
-.dash-map-pins button::after{
-  content:"";
-  width:8px;
-  height:8px;
-  border:1.5px solid #f0fcff;
-  border-radius:50%;
-  background:#233f46;
-  transition:scale .22s,background-color .22s;
-}
-.dash-map-pins button:is(:hover,[aria-pressed="true"])::after{scale:1.4;background:#048b88}
-.dash-region{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:5px 9px;
-  color:#14363d;
-  font-size:clamp(9px,.95cqi,12px);
-}
-.dash-region strong{font-weight:700}
-.dash-attribution{color:inherit;text-underline-offset:2px}
 .command-aside{display:grid;align-content:start;gap:9px;min-width:0}
 .dash-bandwidth{
   padding:clamp(8px,1.0cqi,12px);
@@ -1884,76 +1570,28 @@ a:focus-visible,button:focus-visible{
   pointer-events:none;
 }
 .evaluation-copy{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
   width:100%;
-  gap:20px;
   padding:0 var(--finish-pad) clamp(24px,4.4cqi,53px);
 }
 .evaluation-copy h2{font-size:clamp(18px,2.42cqi,30px);max-width:32ch}
-.evaluation-copy .finish-button{width:clamp(142px,21.2cqi,258px);flex:none}
-.finish-footer{padding-top:clamp(42px,7.2cqi,88px);overflow:hidden}
-.footer-content{
-  display:grid;
-  grid-template-columns:minmax(180px,1.6fr) minmax(70px,.95fr) auto;
-  gap:clamp(19px,4.3cqi,53px);
-  padding:0 var(--finish-pad);
+.finish-footer{
+  container-type:inline-size;
+  padding-top:clamp(37px,5.3cqi,65px);
+  overflow:hidden;
 }
-.footer-form{width:min(100%,clamp(183px,23.8cqi,290px))}
-.footer-form h2{
-  margin:0 0 10px;
-  font:600 clamp(10px,1.13cqi,14px)/1.35 var(--ui);
-  letter-spacing:0;
-}
-.footer-form label{display:block;margin-top:6px}
-.footer-form input{
-  width:100%;
-  min-height:clamp(27px,3cqi,36px);
-  padding:5px 8px;
-  border:1px solid #363a3d;
-  color:#f7fbfa;
-  background:#202325;
-  font:400 clamp(10px,1.0cqi,13px)/1 var(--ui);
-}
-.footer-form input::placeholder{color:#c2c8ca}
-.footer-form button{
-  width:100%;
-  display:grid;
-  grid-template-columns:1fr 28px;
-  padding:0;
-  margin-top:6px;
-}
-.footer-form button span:last-child{display:grid;place-items:center;height:100%;border-left:3px solid var(--finish-ink)}
-.footer-status{min-height:1.4em;margin:6px 0 0;color:#adcecb;font-size:var(--finish-copy);line-height:1.4}
-.footer-nav,.footer-info{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.footer-nav a,.footer-info a,.footer-info button{
-  padding:0;
-  border:0;
-  color:var(--finish-muted);
-  background:none;
-  font:400 var(--finish-copy)/1.25 var(--ui);
-  cursor:pointer;
-  text-decoration:none;
-}
-.footer-info button,.footer-info a{text-decoration:underline;text-underline-offset:3px}
-.footer-nav a:hover,.footer-info a:hover,.footer-info button:hover{color:var(--cyan-bright)}
 .footer-wordmark{
-  display:block;
+  display:flex;
+  gap:var(--wordmark-gap,.033em);
   width:max-content;
-  margin:clamp(37px,5.3cqi,65px) auto 0;
+  margin-inline:auto;
   color:#059f9c;
   background:linear-gradient(180deg,#00bab5 0%,#078383 44%,#063d40 79%,#071718 100%);
   background-clip:text;
   -webkit-text-fill-color:transparent;
-  text-decoration:none;
-  font:900 19.3cqi/.75 Arial,var(--ui);
-  letter-spacing:-.069em;
-  padding-right:.07em;
+  font:900 var(--wordmark-size,17.2cqi)/.75 Arial,var(--ui);
+  font-kerning:none;
   filter:blur(.7px);
-  transition:filter .35s;
 }
-.footer-wordmark:hover{filter:none}
 .crow-dialog{
   width:min(450px,calc(100vw - 35px));
   padding:25px;
@@ -1980,7 +1618,6 @@ a:focus-visible,button:focus-visible{
 }
 
 @media (min-width:901px){
-  .capabilities{padding-bottom:clamp(48px,6.9cqi,83px)}
   .shell{border-radius:19px;margin-bottom:clamp(22px,5vw,60px)}
 }
 @media (max-width:760px){
@@ -2001,7 +1638,6 @@ a:focus-visible,button:focus-visible{
   .layer-info{min-height:125px}
   .threats{padding-top:63px}
   .globe-panel{height:305px}
-  .globe-portrait{width:124px}
   .operations{padding-top:57px}
   .ops-heading h2{order:-1}
   .ops-lead,.ops-grid{grid-template-columns:1fr}
@@ -2009,20 +1645,15 @@ a:focus-visible,button:focus-visible{
   .ops-grid .ops-card{min-height:184px}
   .hub-visual{min-height:147px}
   .command{padding-top:64px}
-  .command-window{margin-top:27px;padding:10px 9px 58px}
-  .command-toolbar{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
-  .command-quick a{display:none}
-  .command-layout{display:block;margin-top:13px}
-  .command-rail{flex-direction:row;padding:0;margin-bottom:9px}
+  .command-window{padding:10px 9px 58px}
+  .command-toolbar{gap:6px}
+  .command-layout{margin-top:13px}
   .command-summary{grid-template-columns:1fr;gap:7px}
   .command-totals{justify-content:space-between}
   .command-detail{grid-template-columns:1fr}
   .dash-map-canvas{height:163px}
   .evaluation-hero{min-height:390px}
-  .evaluation-copy{align-items:flex-start;flex-direction:column;gap:13px}
   .evaluation-hero img{object-position:47% 44%}
-  .footer-content{grid-template-columns:1fr 1fr;gap:18px 12px}
-  .footer-form{grid-column:1 / -1}
   .footer-wordmark{filter:none}
   .shell{border-radius:16px;margin-bottom:18px}
 }
@@ -2032,33 +1663,6 @@ a:focus-visible,button:focus-visible{
   .rooster-photo,.rooster-crosses,.rooster-fallback{
     mask-image:linear-gradient(#000 86%,transparent 100%);
   }
-  .topbar .btn{min-height:40px}
-  .nav{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:4px;
-    overflow:visible;
-    padding:4px 0 7px;
-  }
-  .nav a{
-    display:grid;
-    align-items:center;
-    justify-items:center;
-    text-align:center;
-    min-height:40px;
-    padding:0;
-    font-size:clamp(8px,2.5vw,12px);
-    letter-spacing:.02em;
-  }
-  .title .l1,.title .l2{
-    overflow-wrap:normal;
-    margin-left:0;
-    white-space:nowrap;
-  }
-  .title .l1{font-size:clamp(18px,6.9cqi,60px)}
-  .title .l2{font-size:clamp(15px,5.9cqi,48px)}
-  .capability-switch button,.footer-form input,.footer-form .finish-button{min-height:42px}
-  .command-quick a,.command-rail a{min-width:32px}
 }
 @media (min-width:641px) and (max-width:900px){
   .stage{
@@ -2074,15 +1678,14 @@ a:focus-visible,button:focus-visible{
   .rail-left{grid-area:3 / 1}
   .rail-right{grid-area:2 / 2 / 4 / 3;max-width:none;align-self:center}
   .rail-left .micro{margin-top:16px}
-  .end-cta{margin-top:24px}
+  .end-cta{margin-top:59px}
 }
 @media (max-width:640px){
   .stage{padding:23px clamp(11px,4.7cqi,23px) 26px;gap:18px}
   .rooster{width:min(82%,330px);margin:-8px 0 -8px}
   .rail-left .micro{margin-top:14px}
   .rail-right{max-width:none}
-  .end-cta{margin-top:21px}
-  .end-cta .btn{min-height:42px}
+  .end-cta{margin-top:56px}
 }
 @media (min-width:481px) and (max-width:640px){
   .rail-right{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2091,14 +1694,10 @@ a:focus-visible,button:focus-visible{
   .command-detail{grid-template-columns:1fr}
 }
 
-/* Keep Cyrillic headings and the longer wordmark within the original layout. */
+/* Fit headings and numeric labels within their columns. */
 .hero-screen .title{letter-spacing:-.02em}
-.layer-name,.capability-name{overflow-wrap:anywhere}
+.layer-name{overflow-wrap:anywhere}
 .metric-number{font-size:clamp(21px,4.2cqi,52px)}
-@media (max-width:900px){
-  .title .l1{font-size:clamp(24px,8.8cqi,64px)}
-  .title .l2{font-size:clamp(17px,6.4cqi,52px)}
-}
 
 /* Desktop layout uses the available browser width and height independently. */
 @media (min-width:1000px){
@@ -2116,16 +1715,10 @@ a:focus-visible,button:focus-visible{
   }
   .hero-screen ~ :is(section,footer){max-width:1920px;margin-inline:auto}
   .topbar{
-    grid-template-columns:1fr auto 1fr;
     height:clamp(50px,7.65svh,83px);
     padding-inline:var(--desktop-gutter);
   }
   .topbar .brand{font-size:clamp(14px,1.3cqw,23px)}
-  .topbar .btn{
-    width:clamp(105px,10.3cqw,183px);
-    height:clamp(31px,2.95cqw,52px);
-    font-size:clamp(10px,1cqw,16px);
-  }
   .nav{gap:clamp(27px,4.5cqw,79px)}
   .nav a{font-size:clamp(10px,1.02cqw,17px);padding-block:10px}
 
@@ -2143,12 +1736,7 @@ a:focus-visible,button:focus-visible{
     overflow:visible;
     margin-bottom:clamp(8px,1.25cqh,15px);
   }
-  .title .l1{font-size:clamp(51px,6.65cqw,120px)}
-  .title .l2{
-    font-size:clamp(34px,4.35cqw,82px);
-    margin-top:.06em;
-    margin-left:clamp(25px,4.7cqw,84px);
-  }
+  .title .l1{font-size:clamp(48px,6.2cqw,113px)}
   .rooster{
     grid-area:2 / 2;
     align-self:end;
@@ -2201,28 +1789,23 @@ a:focus-visible,button:focus-visible{
   .rail-right .chart{height:clamp(48px,10cqh,110px)}
   .rail-right .matrix{height:clamp(54px,10.5cqh,114px)}
   .end-cta{margin-top:auto;padding-top:clamp(12px,3.3cqh,40px)}
-  .end-cta p{font-size:clamp(15px,1.56cqw,27px)}
-  .end-cta .btn{
-    width:clamp(150px,14.6cqw,260px);
-    height:clamp(29px,2.65cqw,47px);
-    margin-top:clamp(11px,2.5cqh,29px);
-    font-size:clamp(10px,.94cqw,16px);
+  .end-cta p{
+    width:clamp(158px,14.6cqw,260px);
+    min-height:clamp(29px,2.65cqw,47px);
+    font-size:clamp(15px,1.56cqw,27px);
   }
 }
 
 /* Motion follows the scene, with interaction feedback separate from reveals. */
 @media (prefers-reduced-motion:no-preference){
-  .motion-ready .hero-screen :is(.brand,.nav a,.topbar > .btn,.title span,.rooster,.rail-left .stat,.rail-left .micro,.rail-left .copy,.rail-right .panel,.end-cta){
+  .motion-ready .hero-screen :is(.brand,.nav a,.title span,.rooster,.rail-left .stat,.rail-left .micro,.rail-left .copy,.rail-right .panel,.end-cta){
     animation:enter-stage .66s var(--ease) var(--hero-delay,0ms) backwards;
   }
-  .motion-ready .hero-screen :is(.brand,.nav a,.topbar > .btn){--hero-offset:-9px}
+  .motion-ready .hero-screen :is(.brand,.nav a){--hero-offset:-9px}
   .hero-screen .nav a:nth-child(1){--hero-delay:65ms}
   .hero-screen .nav a:nth-child(2){--hero-delay:105ms}
   .hero-screen .nav a:nth-child(3){--hero-delay:145ms}
-  .hero-screen .nav a:nth-child(4){--hero-delay:185ms}
-  .hero-screen .topbar > .btn{--hero-delay:220ms}
   .hero-screen .title .l1{--hero-delay:70ms;--hero-offset:19px}
-  .hero-screen .title .l2{--hero-delay:155ms;--hero-offset:17px}
   .hero-screen .rooster{--hero-delay:135ms;--hero-offset:15px}
   .hero-screen .rail-left .stat{--hero-delay:255ms}
   .hero-screen .rail-left .micro{--hero-delay:335ms}
@@ -2245,6 +1828,24 @@ a:focus-visible,button:focus-visible{
     animation:pin-in .42s var(--ease) calc(320ms + var(--d,0) * 4ms) backwards;
   }
   @keyframes pin-in{from{scale:.72;opacity:.18}}
+  .motion-live .micro-echo{animation:micro-echo 3s ease-in-out infinite}
+  .micro-echo-warm{--echo-shift:-2px}
+  .motion-live .micro-echo-cool{--echo-shift:2px;animation-delay:.45s}
+  .motion-live .micro-spine{animation:micro-pulse 2.4s ease-in-out infinite}
+  .motion-live .micro-scan{animation:micro-sweep 4.8s linear infinite}
+  @keyframes micro-echo{
+    0%,100%{opacity:.25;translate:0}
+    50%{opacity:.72;translate:var(--echo-shift)}
+  }
+  @keyframes micro-pulse{
+    0%,100%{opacity:.48}
+    50%{opacity:1;color:#c5fff3}
+  }
+  @keyframes micro-sweep{
+    0%,13%{opacity:0;translate:0}
+    22%,53%{opacity:.55}
+    69%,100%{opacity:0;translate:163px}
+  }
   .motion-live .stage .glow{animation:haze-in 2.7s var(--ease) both}
   @keyframes haze-in{
     0%{opacity:.25;scale:.92}
@@ -2261,32 +1862,21 @@ a:focus-visible,button:focus-visible{
     scale:var(--enter-scale,1);
   }
   .motion-ready .enter:focus-within{translate:none;scale:none}
-  .motion-ready :is(.metric-threats,.ops-photo,.footer-form,.split-heading){
+  .motion-ready :is(.metric-threats,.ops-photo,.split-heading){
     --enter-x:-17px;
     --enter-y:11px;
   }
-  .motion-ready :is(.metric-coverage,.ops-feed,.footer-info,.globe-portrait){
+  .motion-ready :is(.metric-coverage,.ops-feed){
     --enter-x:17px;
     --enter-y:11px;
   }
-  .motion-ready :is(.layer-card,.command-window,.signal-preview){--enter-scale:.982}
-  .motion-ready .capability-card:nth-child(2){--enter-delay:75ms}
-  .motion-ready .capability-card:nth-child(4){--enter-delay:130ms}
-  .motion-ready .capability-card:nth-child(5){--enter-delay:190ms}
+  .motion-ready :is(.layer-card,.command-window){--enter-scale:.982}
   .motion-ready .ops-grid .ops-card:nth-child(2){--enter-delay:85ms}
   .motion-ready .ops-grid .ops-card:nth-child(3){--enter-delay:155ms}
-  .motion-ready :is(.center-heading,.split-heading,.capabilities-intro,.evaluation-copy).is-seen p{
+  .motion-ready :is(.center-heading,.split-heading).is-seen p{
     --hero-offset:9px;
     animation:enter-stage .54s var(--ease) 115ms backwards;
   }
-  .motion-ready .evaluation-copy.is-seen .finish-button{animation:enter-stage .6s var(--ease) 150ms backwards}
-  .motion-ready .capabilities-intro.is-seen .capability-switch button{
-    animation:enter-stage .5s var(--ease) calc(120ms + var(--switch-delay,0ms)) backwards;
-  }
-  .capability-switch button:nth-child(2){--switch-delay:45ms}
-  .capability-switch button:nth-child(3){--switch-delay:90ms}
-  .capability-switch button:nth-child(4){--switch-delay:135ms}
-
   .globe-panel::before,.evaluation-hero::before{
     content:"";
     position:absolute;
@@ -2340,24 +1930,18 @@ a:focus-visible,button:focus-visible{
     from{clip-path:inset(0 100% 0 0);opacity:.22}
     to{clip-path:inset(0);opacity:1}
   }
-  .command-window.is-seen :is(.command-quick,.command-rail,.command-totals){
+  .command-window.is-seen .command-totals{
     animation:enter-stage .52s var(--ease) 180ms backwards;
   }
-  .command-window.is-seen .dash-map-pins button{animation:pin-in .57s var(--ease) 330ms backwards}
-  .command-window.is-seen .dash-map-pins button:nth-child(even){animation-delay:420ms}
-  .signal-preview.is-seen .signal-target,.signal-preview.is-seen .signal-status{animation:pin-in .65s var(--ease) .15s backwards}
-  .finish-footer .footer-wordmark{transition:filter .45s var(--ease),opacity .55s var(--ease),translate .55s var(--ease)}
   .motion-ready .footer-wordmark:not(.is-seen){translate:0 9px}
   .crow-dialog[open]{animation:enter-stage .32s var(--ease) both}
   .crow-dialog[open]::backdrop{animation:backdrop-in .3s ease-out both}
   @keyframes backdrop-in{from{opacity:0}}
 
-  .brand::after,.rooster-rim,.capability-icon,.command-rail a,.command-quick a,
-  .footer-nav a,.footer-info :is(a,button),.footer-form input{
+  .rooster-rim{
     transition:translate .25s var(--ease),color .25s,background-color .25s,
       filter .3s var(--ease),box-shadow .25s;
   }
-  .brand:is(:hover,:focus-visible)::after{translate:4px 0;filter:drop-shadow(0 0 4px var(--cyan))}
   .rooster:has(.rooster-hit:hover) .rooster-rim{filter:brightness(1.61) saturate(.59)}
   .btn{
     transition:background-color .24s,color .24s,translate .24s var(--ease),
@@ -2366,10 +1950,6 @@ a:focus-visible,button:focus-visible{
   .btn:is(:hover,:focus-visible){translate:0 -2px;box-shadow:0 5px 24px #13d4c861}
   .btn:is(:hover,:focus-visible)::after{transform:translateX(130%)}
   .btn:active{translate:0 0}
-  .capability-card:is(:hover,:focus-visible) .capability-icon{translate:0 -3px;box-shadow:0 0 16px #4cf9ee28}
-  .command-rail a:is(:hover,:focus-visible),.command-quick a:is(:hover,:focus-visible){translate:0 -2px}
-  .footer-nav a:is(:hover,:focus-visible),.footer-info :is(a,button):is(:hover,:focus-visible){translate:4px 0}
-  .footer-form input:focus{box-shadow:0 0 0 1px #72fff4}
 }
 
 @media (prefers-reduced-motion:no-preference){
@@ -2388,7 +1968,6 @@ a:focus-visible,button:focus-visible{
   .motion-ready :is(.ops-card,.layer-card).enter{
     transition-property:opacity,translate,scale,background-color,border-color;
   }
-  .motion-ready .globe-portrait.enter{transition-property:opacity,translate,scale,filter}
 }
 </style>
 </head>
@@ -2399,18 +1978,16 @@ a:focus-visible,button:focus-visible{
     <a class="brand" href="#top" aria-label="PETUHON, на главную">PETUHON</a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#layers">Платформа</a>
-      <a href="#capabilities">Ресурсы</a>
       <a href="#threats">Разведка</a>
       <a href="#operations">Решения</a>
     </nav>
-    <a class="btn" href="#evaluation">Под крыло</a>
   </header>
 
   <section class="stage" aria-label="Киберзащита PETUHON">
     <div class="glow" aria-hidden="true"></div>
 
     <div class="title-stack">
-      <h1 class="title"><span class="l1">Киберзащита</span><span class="l2">Кукареку, хакеры</span></h1>
+      <h1 class="title"><span class="l1" lang="en">CYBERSECURITY</span></h1>
     </div>
 
     <div class="rooster">
@@ -2428,7 +2005,7 @@ a:focus-visible,button:focus-visible{
     <div class="rail-left">
       <div class="stat" id="intelligence">
         <div>
-          <div class="stat-n">32 тыс.</div>
+          <div class="stat-n">0</div>
           <span class="stat-cap">Сервисов под крылом</span>
         </div>
         <div class="avatars" aria-hidden="true">
@@ -2441,6 +2018,11 @@ a:focus-visible,button:focus-visible{
       <div class="micro" aria-hidden="true">
         <svg viewBox="0 0 145 53" role="presentation" focusable="false">
           <defs>
+            <linearGradient id="micro-beam">
+              <stop offset="0" stop-color="#98fff3" stop-opacity="0"/>
+              <stop offset=".78" stop-color="#98fff3" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#e1fff9" stop-opacity="0"/>
+            </linearGradient>
             <g id="plume">
               <rect x="35" y="0" width="3" height="4" fill="currentColor"/>
               <rect x="40" y="0" width="3" height="4" fill="currentColor"/>
@@ -2528,10 +2110,11 @@ a:focus-visible,button:focus-visible{
               <rect x="50" y="10" width="3" height="4" fill="currentColor"/>
             </g>
           </defs>
-          <use href="#plume" x="-1" y="0" color="#c98f7a" opacity=".38"/>
-          <use href="#plume" x="1" y="0" color="#2f9f9c" opacity=".5"/>
+          <use class="micro-echo micro-echo-warm" href="#plume" x="-1" color="#c98f7a" opacity=".38"/>
+          <use class="micro-echo micro-echo-cool" href="#plume" x="1" color="#2f9f9c" opacity=".5"/>
           <use href="#plume" x="0" y="0" color="#e7f1ee"/>
-          <use href="#spine" x="0" y="0" color="#7fd9cf"/>
+          <use class="micro-spine" href="#spine" color="#7fd9cf"/>
+          <rect class="micro-scan" x="-17" y="0" width="17" height="53" fill="url(#micro-beam)"/>
         </svg>
       </div>
 
@@ -2585,8 +2168,7 @@ a:focus-visible,button:focus-visible{
       </figure>
 
       <div class="end-cta" id="solutions">
-        <p>Петух с ИИ<br><span>Своих не клюёт</span></p>
-        <a class="btn" href="#layers">Осмотреть двор</a>
+        <p>СВОИХ НЕ КЛЮЁМ</p>
       </div>
     </aside>
   </section>
@@ -2619,54 +2201,6 @@ a:focus-visible,button:focus-visible{
     </div>
   </section>
 
-  <section class="capabilities follow-section" id="capabilities" aria-labelledby="capabilities-title">
-    <header class="capabilities-intro enter">
-      <h2 id="capabilities-title">Кто в курятнике?<br><span>Держим двор под контролем</span></h2>
-      <p>Слышим подозрительный шорох, проверяем гостей и закрываем калитку до того, как лиса сунет нос.</p>
-      <div class="capability-switch" role="group" aria-label="Выбор режима защиты">
-        <button type="button" data-feature="risk" aria-pressed="true" aria-controls="signal-preview">Поиск угроз</button>
-        <button type="button" data-feature="analysis" aria-pressed="false" aria-controls="signal-preview">Разбор угроз</button>
-        <button type="button" data-feature="telemetry" aria-pressed="false" aria-controls="signal-preview">Дозор</button>
-        <button type="button" data-feature="access" aria-pressed="false" aria-controls="signal-preview">Чужих нет</button>
-      </div>
-    </header>
-    <div class="capability-grid">
-      <button class="capability-card enter" type="button" data-feature="risk" aria-pressed="true" aria-controls="signal-preview">
-        <span class="capability-icon icon-risk" aria-hidden="true"></span>
-        <span class="capability-name">Чутьё на неприятности</span>
-        <span class="capability-copy">Замечаем шорох ещё до того, как поднимется переполох.</span>
-        <span class="capability-arrow" aria-hidden="true">↘</span>
-      </button>
-      <button class="capability-card enter" type="button" data-feature="analysis" aria-pressed="false" aria-controls="signal-preview">
-        <span class="capability-icon icon-analysis" aria-hidden="true"></span>
-        <span class="capability-name">Ищем лисий след</span>
-        <span class="capability-copy">Выясняем, откуда пришли и какую калитку дёргали.</span>
-        <span class="capability-arrow" aria-hidden="true">↘</span>
-      </button>
-      <div class="signal-preview enter" id="signal-preview">
-        <div class="signal-art" aria-hidden="true">
-          <span class="signal-field"></span>
-          <span class="signal-target"><span class="crow-sign"></span></span>
-        </div>
-        <div class="signal-status" aria-live="polite">
-          <span class="signal-input">Шорох замечен</span>
-          <span class="signal-output">Калитка закрыта</span>
-        </div>
-      </div>
-      <button class="capability-card enter" type="button" data-feature="telemetry" aria-pressed="false" aria-controls="signal-preview">
-        <span class="capability-icon icon-telemetry" aria-hidden="true"></span>
-        <span class="capability-name">Дозор по периметру</span>
-        <span class="capability-copy">Видим, что творится на устройствах и в облаках.</span>
-        <span class="capability-arrow" aria-hidden="true">↘</span>
-      </button>
-      <button class="capability-card enter" type="button" data-feature="access" aria-pressed="false" aria-controls="signal-preview">
-        <span class="capability-icon icon-access" aria-hidden="true"></span>
-        <span class="capability-name">По пропуску на насест</span>
-        <span class="capability-copy">Каждого гостя проверяем заново. Даже если он умеет кукарекать.</span>
-        <span class="capability-arrow" aria-hidden="true">↘</span>
-      </button>
-    </div>
-  </section>
   <section class="layers finish-section" id="layers" aria-labelledby="layers-title">
     <header class="split-heading enter">
       <h2 id="layers-title">Один петух <span>держит<br> весь периметр</span></h2>
@@ -2674,35 +2208,70 @@ a:focus-visible,button:focus-visible{
     </header>
     <div class="layer-grid">
       <button class="layer-card enter" type="button" data-detail="network" aria-haspopup="dialog">
-        <span class="layer-photo layer-network" aria-hidden="true"><img src="layer-roosters.jpg" width="1402" height="1122" alt="" loading="lazy" decoding="async"></span>
+        <span class="layer-visual" aria-hidden="true">
+          <svg viewBox="0 0 160 128" focusable="false">
+            <path class="guide" d="M56 19h48l28 28v34l-28 28H56L28 81V47z"/>
+            <path d="M80 42 46 64l34 22 34-22zM80 42v44m-34-22h68"/>
+            <path class="surface" d="m80 53 11 11-11 11-11-11z"/>
+            <circle class="node" cx="80" cy="64" r="2.6"/>
+            <circle class="surface" cx="80" cy="42" r="4"/>
+            <circle class="surface" cx="46" cy="64" r="4"/>
+            <circle class="surface" cx="80" cy="86" r="4"/>
+            <circle class="surface" cx="114" cy="64" r="4"/>
+          </svg>
+        </span>
         <span class="layer-info">
           <span class="layer-name">Сетевой дозор</span>
           <span class="layer-description">Смотрим, кто ходит по сети. Подозрительный трафик заметим сразу.</span>
-          <span class="layer-meta"><span>01</span><span class="layer-arrow" aria-hidden="true">↘</span></span>
+          <span class="layer-meta">01</span>
         </span>
       </button>
       <button class="layer-card enter" type="button" data-detail="cloud" aria-haspopup="dialog">
-        <span class="layer-photo layer-cloud" aria-hidden="true"><img src="layer-roosters.jpg" width="1402" height="1122" alt="" loading="lazy" decoding="async"></span>
+        <span class="layer-visual" aria-hidden="true">
+          <svg viewBox="0 0 160 128" focusable="false">
+            <path class="guide" d="M32 29h96v70H32zM80 21v8m0 70v8"/>
+            <path class="surface" d="M55 76a13 13 0 0 1-1-26 21 21 0 0 1 39-4 16 16 0 1 1 10 30z"/>
+            <path d="M57 87h46m-29 8h12M78 52l-7 11 8 4 10-13"/>
+            <circle class="node" cx="57" cy="87" r="2.5"/><circle class="node" cx="103" cy="87" r="2.5"/>
+          </svg>
+        </span>
         <span class="layer-info">
           <span class="layer-name">Насест в облаках</span>
           <span class="layer-description">Укрываем облачные сервисы и данные, как яйца под крылом.</span>
-          <span class="layer-meta"><span>02</span><span class="layer-arrow" aria-hidden="true">↘</span></span>
+          <span class="layer-meta">02</span>
         </span>
       </button>
       <button class="layer-card enter" type="button" data-detail="identity" aria-haspopup="dialog">
-        <span class="layer-photo layer-identity" aria-hidden="true"><img src="layer-roosters.jpg" width="1402" height="1122" alt="" loading="lazy" decoding="async"></span>
+        <span class="layer-visual" aria-hidden="true">
+          <svg viewBox="0 0 160 128" focusable="false">
+            <path class="guide" d="M41 25h78v78H41z"/>
+            <path d="M49 44v-11h11m40 0h11v11m0 40v11h-11m-40 0H49V84"/>
+            <rect class="surface" x="59" y="46" width="42" height="36" rx="3"/>
+            <circle cx="72" cy="58" r="4"/>
+            <path d="M65 72v-2a7 7 0 0 1 14 0v2m6-11h10m-10 8h6"/>
+            <circle class="node" cx="111" cy="33" r="2.5"/>
+          </svg>
+        </span>
         <span class="layer-info">
           <span class="layer-name">Пропуск на двор</span>
           <span class="layer-description">Проверяем учётки и права. Накладной гребень не прокатит.</span>
-          <span class="layer-meta"><span>03</span><span class="layer-arrow" aria-hidden="true">↘</span></span>
+          <span class="layer-meta">03</span>
         </span>
       </button>
       <button class="layer-card enter" type="button" data-detail="response" aria-haspopup="dialog">
-        <span class="layer-photo layer-response" aria-hidden="true"><img src="layer-roosters.jpg" width="1402" height="1122" alt="" loading="lazy" decoding="async"></span>
+        <span class="layer-visual" aria-hidden="true">
+          <svg viewBox="0 0 160 128" focusable="false">
+            <path class="guide" d="M80 19v90M35 64h90"/>
+            <circle class="guide" cx="80" cy="64" r="34"/>
+            <path d="M60 26a43 43 0 0 1 40 0m18 18a43 43 0 0 1 0 40m-18 18a43 43 0 0 1-40 0m-18-18a43 43 0 0 1 0-40"/>
+            <path class="surface" d="M84 42 64 67h15l-3 19 20-25H81z"/>
+            <circle class="node" cx="106" cy="42" r="3"/>
+          </svg>
+        </span>
         <span class="layer-info">
           <span class="layer-name">Клюв быстрого реагирования</span>
           <span class="layer-description">По тревоге собираем факты и выдворяем нарушителя.</span>
-          <span class="layer-meta"><span>04</span><span class="layer-arrow" aria-hidden="true">↘</span></span>
+          <span class="layer-meta">04</span>
         </span>
       </button>
     </div>
@@ -2714,8 +2283,7 @@ a:focus-visible,button:focus-visible{
       <p>С одной карты видно, где поднялся шум, что перехватили и куда пора вылетать.</p>
     </header>
     <figure class="globe-panel">
-      <canvas id="crow-globe" aria-hidden="true"></canvas>
-      <img class="globe-portrait enter" src="network-rooster.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Профиль петуха в янтарном свете монитора">
+      <canvas id="crow-globe" role="img" aria-label="Глобус с отметками петушиных дозоров"></canvas>
     </figure>
   </section>
 
@@ -2723,7 +2291,7 @@ a:focus-visible,button:focus-visible{
     <header class="split-heading ops-heading enter">
       <div>
         <p>Наш ИИ перебирает сигналы, как петух зёрна, и подаёт голос, когда дело запахло лисой.</p>
-        <a class="btn finish-button" href="#evaluation">Попробовать</a>
+        <a class="btn finish-button" href="#command">Открыть штаб</a>
       </div>
       <h2 id="operations-title">Дежурный петух<br><span>держит клюв<br>по ветру</span></h2>
     </header>
@@ -2764,7 +2332,10 @@ a:focus-visible,button:focus-visible{
         </div>
       </article>
       <article class="ops-card ops-scale enter">
-        <div class="scale-visual"><canvas id="crow-growth" aria-label="Демонстрационный график роста" role="img"></canvas></div>
+        <div class="growth-legend"><span>Активные узлы</span><span>Демо</span></div>
+        <div class="scale-visual">
+          <canvas id="crow-growth" aria-label="Демонстрационный график числа активных узлов" role="img"></canvas>
+        </div>
         <h3>Растём вместе с двором</h3>
         <p>Добавляйте узлы и команды. Хватит крыла на всех.</p>
       </article>
@@ -2772,23 +2343,15 @@ a:focus-visible,button:focus-visible{
   </section>
 
   <section class="command finish-section" id="command" aria-labelledby="command-title">
-    <header class="center-heading enter">
-      <h2 id="command-title">DNS и VPS<br><span>на одном насесте</span></h2>
-    </header>
-
     <div class="command-window enter">
       <div class="command-toolbar">
         <a class="command-brand" href="#top"><span class="crow-sign" aria-hidden="true"></span>PETUHON</a>
         <p class="dash-status" id="dash-status" role="status">Данные недоступны</p>
-        <div class="command-quick"><img src="network-rooster.jpg" width="32" height="32" alt="" loading="lazy"></div>
       </div>
       <div class="command-layout">
-        <nav class="command-rail" aria-label="Командный центр">
-          <a href="#dash-overview" aria-label="Сводка">⊞</a><a href="#dash-map" aria-label="Карта DNS-блокировок">◎</a><a href="#dash-bandwidth" aria-label="Нагрузка на сеть">∿</a>
-        </nav>
         <div class="command-main">
           <div class="command-summary" id="dash-overview">
-            <div class="command-summary-title"><h3>Петушиный штаб</h3></div>
+            <div class="command-summary-title"><h2 id="command-title">Петушиный штаб</h2></div>
             <dl class="command-totals">
               <div><dt>Заблокировано DNS-фильтрами за 24 ч</dt><dd data-dashboard-stat="blocked">—</dd></div>
               <div><dt>Аптайм VPS</dt><dd data-dashboard-stat="vps">—</dd></div>
@@ -2798,19 +2361,12 @@ a:focus-visible,button:focus-visible{
 
           <div class="command-detail">
             <div class="dash-map" id="dash-map">
-              <h4>Карта DNS-блокировок за 24 ч</h4>
-              <div class="dash-map-canvas">
-                <canvas id="crow-map" aria-hidden="true"></canvas>
-                <div class="dash-map-pins" role="group" aria-label="Города"></div>
-              </div>
-              <div class="dash-region" aria-live="polite">
-                <strong>Геоданные недоступны</strong><span></span>
-                <a class="dash-attribution" href="https://db-ip.com" rel="noreferrer" hidden>IP Geolocation by DB-IP</a>
-              </div>
+              <h3>Карта DNS-блокировок за 24 ч</h3>
+              <canvas class="dash-map-canvas" id="crow-map" role="img" aria-label="Точечная карта мира"></canvas>
             </div>
             <aside class="command-aside">
               <div class="dash-bandwidth" id="dash-bandwidth">
-                <h4>Нагрузка на сеть · МБ/с</h4>
+                <h3>Нагрузка на сеть · МБ/с</h3>
                 <div class="dash-legend">
                   <span>Входящий <strong id="dash-rx">—</strong></span>
                   <span>Исходящий <strong id="dash-tx">—</strong></span>
@@ -2830,30 +2386,13 @@ a:focus-visible,button:focus-visible{
     <img src="rooster-point-cloud.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="Два петуха из светящихся частиц над волнами">
     <div class="evaluation-copy enter">
       <h2 id="evaluation-title">Когда петух на посту,<br><span>можно спокойно спать.</span></h2>
-      <a class="btn finish-button" href="#evaluation">Проверить дозор</a>
     </div>
   </section>
 
   <footer class="finish-footer finish-section">
-    <div class="footer-content">
-      <form class="footer-form enter" id="evaluation">
-        <h2>Испытайте PETUHON</h2>
-        <label><span class="visually-hidden">Имя</span><input name="name" type="text" placeholder="Имя" autocomplete="name" required maxlength="100"></label>
-        <label><span class="visually-hidden">Почта</span><input name="email" type="email" placeholder="Почта" autocomplete="email" required maxlength="254"></label>
-        <button class="btn finish-button" type="submit" disabled><span>Проверить заявку</span><span aria-hidden="true">↗</span></button>
-        <p class="footer-status" role="status"></p>
-      </form>
-      <nav class="footer-nav enter" aria-label="Навигация в подвале">
-        <a href="#layers">Платформа</a><a href="#operations">Решения</a><a href="#threats">Разведка</a><a href="#capabilities">Ресурсы</a><a href="#metrics">О PETUHON</a>
-      </nav>
-      <div class="footer-info enter">
-        <a href="#command">Командный центр</a>
-        <a href="#evaluation">Демозаявка</a>
-        <button type="button" data-detail="privacy" aria-haspopup="dialog">Приватность</button>
-        <button type="button" data-detail="preview" aria-haspopup="dialog">О демоверсии</button>
-      </div>
+    <div class="footer-wordmark enter" role="img" aria-label="PETUHON">
+      <span>P</span><span>E</span><span>T</span><span>U</span><span>H</span><span>O</span><span>N</span>
     </div>
-    <a class="footer-wordmark enter" href="#top" aria-label="PETUHON, вернуться наверх">PETUHON</a>
   </footer>
   <dialog class="crow-dialog" aria-labelledby="crow-dialog-title">
     <button class="dialog-close" type="button" aria-label="Закрыть">×</button>
@@ -2864,41 +2403,26 @@ a:focus-visible,button:focus-visible{
 </main>
 <script>
 (() => {
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const features = {
-    risk: ["Шорох замечен", "Калитка закрыта"],
-    analysis: ["След найден", "Ход вычислен"],
-    telemetry: ["Узел проверен", "Сигнал верный"],
-    access: ["Стучат в дверь", "Гость проверен"]
-  };
-  const section = document.querySelector(".capabilities");
-  const controls = [...section.querySelectorAll("[data-feature]")];
-  const signal = section.querySelector(".signal-field");
-  const input = section.querySelector(".signal-input");
-  const output = section.querySelector(".signal-output");
-  let activeFeature = "risk";
-  let scan;
-
-  section.addEventListener("click", (event) => {
-    const feature = event.target.closest("[data-feature]")?.dataset.feature;
-    if (!feature || feature === activeFeature) return;
-
-    activeFeature = feature;
-    for (const control of controls) {
-      control.setAttribute("aria-pressed", String(control.dataset.feature === feature));
+  const wordmark = document.querySelector(".footer-wordmark");
+  document.fonts.ready.then(() => {
+    const lettering = document.createElement("canvas").getContext("2d");
+    const { fontWeight, fontFamily } = getComputedStyle(wordmark);
+    const measurementSize = 1000;
+    lettering.font = `${fontWeight} ${measurementSize}px ${fontFamily}`;
+    const letters = [...wordmark.children];
+    const gap = .13;
+    let inkWidth = 0;
+    for (const letter of letters) {
+      const { actualBoundingBoxLeft, actualBoundingBoxRight, width } = lettering.measureText(letter.textContent);
+      letter.style.marginInlineStart = actualBoundingBoxLeft / measurementSize + "em";
+      letter.style.marginInlineEnd = (actualBoundingBoxRight - width) / measurementSize + "em";
+      inkWidth += (actualBoundingBoxLeft + actualBoundingBoxRight) / measurementSize;
     }
-    [input.textContent, output.textContent] = features[feature];
-
-    if (!reducedMotion.matches && signal.animate) {
-      scan?.cancel();
-      scan = signal.animate([
-        { transform: "scale(.92)", opacity: .52 },
-        { transform: "scale(1.14)", borderColor: "#0ee4df", offset: .55 },
-        { transform: "scale(1)", opacity: 1 }
-      ], { duration: 520, easing: "cubic-bezier(.22,.61,.36,1)" });
-    }
+    wordmark.style.setProperty("--wordmark-gap", gap + "em");
+    wordmark.style.setProperty("--wordmark-size", 96 / (inkWidth + gap * (letters.length - 1)) + "cqi");
   });
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
   function countUp(number) {
@@ -2999,6 +2523,34 @@ a:focus-visible,button:focus-visible{
     return { ctx, width, height };
   }
 
+  const roosterSilhouette = new Path2D(
+    "M8 21c-1-3 0-5 2-8A4 4 0 0 1 9 6L8 3l3 2 1-3 2 3 3-2-1 4c2 1 3 2 3 4l4 2-4 1c1 3-2 4-3 2l-1 5Z"
+  );
+  function drawRoosterMarker(ctx, x, y, radius) {
+    ctx.save();
+    ctx.translate(x, y);
+    const color = "#91fff0";
+    const ink = "#0b2728";
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.fillStyle = ink;
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    const size = radius * 1.57;
+    ctx.translate(-size / 2, -size / 2);
+    ctx.scale(size / 24, size / 24);
+    ctx.fillStyle = color;
+    ctx.fill(roosterSilhouette);
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(15.7, 10.1, 1.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function projectGlobe(lon, lat) {
     const a = lat * radians;
     const d = (lon + 43) * radians;
@@ -3025,13 +2577,18 @@ a:focus-visible,button:focus-visible{
     if (point.z > .08) globeNodes.push({ ...point, size: 1.5 + i % 8 * .54 });
   }
 
+  const globeRoosters = [
+    [-122.42, 37.77], [-99.13, 19.43], [-74.01, 40.71], [-21.94, 64.15],
+    [-17.45, 14.72], [-9.14, 38.72], [10.18, 36.81], [37.62, 55.76]
+  ].map(([lon, lat]) => projectGlobe(lon, lat));
+
   function drawGlobe() {
     const frame = surface(charts.globe);
     if (!frame) return;
     const { ctx, width, height } = frame;
-    const radius = Math.max(width * .535, height * .78);
+    const radius = Math.min(width * .575, height * .99, Math.max(width * .535, height * .78));
     const centerX = width * .478;
-    const centerY = height * .71;
+    const centerY = height * .755;
     const locate = ({ x, y }) => [centerX + radius * x, centerY - radius * y];
     const fill = ctx.createRadialGradient(width * .22, height * .18, 0, centerX, centerY, radius);
     fill.addColorStop(0, "#182b29");
@@ -3080,12 +2637,16 @@ a:focus-visible,button:focus-visible{
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    const markerRadius = Math.max(8, Math.min(13, width / 72));
+    for (const point of globeRoosters) {
+      const [x, y] = locate(point);
+      if (point.z > .08 && x > markerRadius && x < width - markerRadius
+        && y > markerRadius && y < height - markerRadius) {
+        drawRoosterMarker(ctx, x, y, markerRadius);
+      }
+    }
   }
 
-  const pinLayer = document.querySelector(".dash-map-pins");
-  const cityTitle = document.querySelector(".dash-region strong");
-  const cityValue = document.querySelector(".dash-region span");
-  const cityAttribution = document.querySelector(".dash-attribution");
   const dashboardStatus = document.querySelector("#dash-status");
   const bandwidthStatus = document.querySelector("#dash-bandwidth-status");
   const chartTimes = document.querySelector(".chart-times");
@@ -3099,8 +2660,6 @@ a:focus-visible,button:focus-visible{
   const timeFormat = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
   const day = 86400;
   const maximumSampleGap = 105;
-  const cityPins = new Map();
-  let selectedCity;
   let traffic = [];
 
   function drawDashboardMap() {
@@ -3116,61 +2675,8 @@ a:focus-visible,button:focus-visible{
         }
       }
     }
-    ctx.fillStyle = "#effdff59";
+    ctx.fillStyle = "#effdff82";
     ctx.fill(dots);
-  }
-
-  function showCity(key) {
-    selectedCity = key;
-    const city = cityPins.get(key)?.city;
-    const title = city ? city.city : "Геоданные недоступны";
-    const value = city ? "Блокировок · " + numberFormat.format(city.blocked)
-      : metrics?.dnsBlocked24h === null ? "Статистика AdGuard Home пока недоступна." : "";
-    if (cityTitle.textContent !== title) cityTitle.textContent = title;
-    if (cityValue.textContent !== value) cityValue.textContent = value;
-    for (const [id, { button }] of cityPins) {
-      button.setAttribute("aria-pressed", String(id === selectedCity));
-    }
-  }
-
-  function updateCities(cities) {
-    const visible = new Set();
-    for (const city of cities) {
-      if (!city || typeof city.city !== "string" || !Number.isFinite(city.lat)
-        || !Number.isFinite(city.lon) || city.lat < -65 || city.lat > 85
-        || Math.abs(city.lon) > 180 || !Number.isSafeInteger(city.blocked) || city.blocked < 10) continue;
-      const key = JSON.stringify([city.city, city.lat, city.lon]);
-      visible.add(key);
-      if (!cityPins.has(key)) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.style.setProperty("--pin-x", (city.lon + 180) / 3.6 + "%");
-        button.style.setProperty("--pin-y", (85 - city.lat) / 1.5 + "%");
-        button.addEventListener("click", () => showCity(key));
-        pinLayer.append(button);
-        cityPins.set(key, { button });
-      }
-      const pin = cityPins.get(key);
-      pin.city = city;
-      pin.button.title = city.city + " · " + numberFormat.format(city.blocked);
-      pin.button.setAttribute("aria-label", pin.button.title);
-    }
-    for (const [key, { button }] of cityPins) {
-      if (visible.has(key)) continue;
-      button.remove();
-      cityPins.delete(key);
-    }
-    showCity(visible.has(selectedCity) ? selectedCity : visible.values().next().value);
-  }
-
-  function drawTrace(ctx, points) {
-    ctx.moveTo(...points[0]);
-    for (let i = 1; i < points.length; i++) {
-      const [previousX, previousY] = points[i - 1];
-      const [x, y] = points[i];
-      const mid = (previousX + x) / 2;
-      ctx.bezierCurveTo(mid, previousY, mid, y, x, y);
-    }
   }
 
   function drawBandwidth() {
@@ -3235,33 +2741,84 @@ a:focus-visible,button:focus-visible{
     }
   }
 
+  const growthSamples = [
+    { month: "Янв", name: "Январь", count: 18 },
+    { month: "Фев", name: "Февраль", count: 30 },
+    { month: "Мар", name: "Март", count: 27 },
+    { month: "Апр", name: "Апрель", count: 42 },
+    { month: "Май", name: "Май", count: 59 },
+    { month: "Июн", name: "Июнь", count: 74 }
+  ];
+  charts.growth.setAttribute("aria-label", "Демонстрационный график числа активных узлов. "
+    + growthSamples.map(({ name, count }) => name + ": " + count).join(", "));
+
   function drawGrowth() {
     const frame = surface(charts.growth);
     if (!frame) return;
     const { ctx, width, height } = frame;
-    const points = [[.07,.79],[.18,.71],[.29,.7],[.4,.6],[.51,.64],[.63,.6],[.72,.39],[.75,.21]]
-      .map(([x, y]) => [x * width, y * height]);
-    const glow = ctx.createRadialGradient(width * .73, height * .24, 2, width * .73, height * .24, width * .38);
-    glow.addColorStop(0, "#14a69c36");
-    glow.addColorStop(1, "#14a69c00");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, width, height);
+    const left = 31;
+    const right = width - 18;
+    const top = 23;
+    const bottom = height - 23;
+    const tickStep = 20;
+    const peak = Math.max(...growthSamples.map(({ count }) => count));
+    const maxCount = Math.ceil(peak / tickStep) * tickStep;
+    const locateY = count => bottom - (bottom - top) * count / maxCount;
+    const points = growthSamples.map(({ count }, index) => [
+      left + (right - left) * index / (growthSamples.length - 1),
+      locateY(count)
+    ]);
+
+    ctx.font = "11px system-ui";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#aec4c6";
+    ctx.strokeStyle = "#d4fff921";
     ctx.beginPath();
-    drawTrace(ctx, points);
-    const line = ctx.createLinearGradient(0, height, width, 0);
-    line.addColorStop(0, "#09e4d900");
-    line.addColorStop(.31, "#0edfd5");
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 2.1;
+    for (let count = 0; count <= maxCount; count += tickStep) {
+      const y = locateY(count);
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.fillText(count, left - 6, y);
+    }
     ctx.stroke();
-    const [x, y] = points.at(-1);
-    ctx.fillStyle = "#15e2d6";
-    ctx.shadowColor = "#18eedf";
-    ctx.shadowBlur = 15;
+
+    ctx.strokeStyle = "#c0e8e454";
     ctx.beginPath();
-    ctx.arc(x, y, 5.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    ctx.moveTo(left, top);
+    ctx.lineTo(left, bottom);
+    ctx.lineTo(right, bottom);
+    ctx.stroke();
+
+    const line = new Path2D();
+    line.moveTo(...points[0]);
+    for (const [x, y] of points.slice(1)) line.lineTo(x, y);
+    const area = new Path2D(line);
+    area.lineTo(right, bottom);
+    area.lineTo(left, bottom);
+    area.closePath();
+
+    const fill = ctx.createLinearGradient(0, top, 0, bottom);
+    fill.addColorStop(0, "#21e0d84f");
+    fill.addColorStop(1, "#21e0d803");
+    ctx.fillStyle = fill;
+    ctx.fill(area);
+    ctx.strokeStyle = "#54f4e4";
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.stroke(line);
+
+    ctx.textAlign = "center";
+    for (const [index, [x, y]] of points.entries()) {
+      const { month, count } = growthSamples[index];
+      ctx.fillStyle = "#aefbf0";
+      ctx.beginPath();
+      ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(count, x, y - 10);
+      ctx.fillStyle = "#aec4c6";
+      ctx.fillText(month, x, bottom + 12);
+    }
   }
 
   function formatUptime(seconds) {
@@ -3290,9 +2847,6 @@ a:focus-visible,button:focus-visible{
       xray: formatUptime(metrics?.xrayUptimeSeconds)
     };
     for (const node of stats) node.textContent = values[node.dataset.dashboardStat];
-    const geo = metrics?.geo;
-    updateCities(geo && now - geo.at <= 600 && Array.isArray(geo.cities) ? geo.cities : []);
-    cityAttribution.hidden = !cityPins.size || geo.attribution !== "db-ip";
     drawBandwidth();
   }
 
@@ -3339,9 +2893,7 @@ a:focus-visible,button:focus-visible{
     network: ["Сетевой дозор", "Следите за входящим и исходящим трафиком VPS в штабе.", true],
     cloud: ["Насест в облаках", "В сводке штаба показано время работы VPS.", true],
     identity: ["Пропуск на двор", "Доступ к панели управления требует авторизации.", false],
-    response: ["Клюв быстрого реагирования", "В штабе доступны сводка DNS-блокировок и график трафика VPS.", true],
-    privacy: ["Приватность", "Демоформа проверяет данные в браузере и очищает поля после проверки.", false],
-    preview: ["О штабе", "В штабе показаны сводные показатели DNS и VPS за последние 24 часа и время работы сервера и Xray.", true]
+    response: ["Клюв быстрого реагирования", "В штабе доступны сводка DNS-блокировок и график трафика VPS.", true]
   };
   const dialog = document.querySelector(".crow-dialog");
   const dialogTitle = dialog.querySelector("h2");
@@ -3358,15 +2910,6 @@ a:focus-visible,button:focus-visible{
   }
   dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
   dialogLink.addEventListener("click", () => dialog.close());
-
-  const form = document.querySelector(".footer-form");
-  const formStatus = form.querySelector(".footer-status");
-  form.querySelector("button").disabled = false;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    form.reset();
-    formStatus.textContent = "Демозаявка проверена. Петух одобряет!";
-  });
 })();
 </script>
 
