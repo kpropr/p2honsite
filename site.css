@@ -163,6 +163,14 @@ section[id], .telemetry [id] { scroll-margin-top: 70px; }
   .metric { grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
   .layer-grid { margin-left: 0; }
 }
+@media (min-width: 651px) and (max-width: 900px) and (orientation: portrait) {
+  .stage { align-content: start; padding-top: 15svh; }
+  .title-stack { width: 90%; }
+  .title { font-size: clamp(62px,8.5vw,77px); }
+  .title span { display: inline; padding: 0; }
+  .copy { margin: 20px 0 0 4vw; }
+  .monument { width: 80%; height: 67%; }
+}
 @media (max-width: 650px) {
   .brand { font-size: 15px; }
   .brand span { font-size: 11px; }
